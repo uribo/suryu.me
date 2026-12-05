@@ -1,3 +1,5 @@
+> **This site has moved to <https://uribo.github.io/>** (2026-12-05). suryu.me now only redirects there; the distill sources below are kept for history.
+
 Shinya Uryu’s Personal Web-site
 ================
 

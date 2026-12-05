@@ -1,0 +1,6 @@
+# suryu.me is retired; its content moved to https://uribo.github.io/ (2026-12-05).
+/about.html     https://uribo.github.io/about/          301!
+/projects.html  https://uribo.github.io/data-software/  301!
+/slide.html     https://uribo.github.io/about/          301!
+/posts/*        https://uribo.github.io/data-software/  301!
+/*              https://uribo.github.io/                301!

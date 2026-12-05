@@ -1,0 +1,29 @@
+# suryu.me only redirects to https://uribo.github.io/ (2026-12-05).
+# The distill build was removed; this deploys the redirect rules in redirect/.
+name: deploy-redirect
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "redirect/**"
+      - ".github/workflows/deploy-redirect.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy redirect rules to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --prod --dir redirect --message "Redirect suryu.me to uribo.github.io"
